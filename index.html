@@ -3,263 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>emzbigop</title>
-<meta name="description" content="Personal site of emzbigop — projects, experiments, and things I'm building.">
-<meta property="og:title" content="emzbigop">
-<meta property="og:description" content="Projects, experiments, and things I'm building.">
+<title>Alex Overton (emzbigop)</title>
+<meta name="description" content="Alex Overton: Computer Science student at Samford University. Front-end projects, IT work and custom PC builds.">
+<meta property="og:title" content="Alex Overton (emzbigop)">
+<meta property="og:description" content="Computer Science student at Samford University. Front-end projects, IT work and custom PC builds.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9673;</text></svg>">
-<style>
-  :root {
-    --bg: #0d0f14;
-    --bg-soft: #141822;
-    --surface: #171c27;
-    --border: #262d3d;
-    --text: #e8ecf4;
-    --muted: #97a1b5;
-    --accent: #6ea8fe;
-    --accent-soft: rgba(110, 168, 254, 0.12);
-    --radius: 14px;
-    --maxw: 880px;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #fbfbfd;
-      --bg-soft: #f2f4f8;
-      --surface: #ffffff;
-      --border: #e2e6ee;
-      --text: #14181f;
-      --muted: #5c6678;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.09);
-    }
-  }
-
-  :root[data-theme="light"] {
-    --bg: #fbfbfd;
-    --bg-soft: #f2f4f8;
-    --surface: #ffffff;
-    --border: #e2e6ee;
-    --text: #14181f;
-    --muted: #5c6678;
-    --accent: #2563eb;
-    --accent-soft: rgba(37, 99, 235, 0.09);
-  }
-
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
-
-  /* ---------- header ---------- */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-  @supports (backdrop-filter: blur(10px)) {
-    header {
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(10px);
-    }
-  }
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 60px;
-  }
-  .brand {
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .brand:hover { text-decoration: none; }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    font-size: 15px;
-  }
-  .nav-links a { color: var(--muted); }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-  .theme-toggle {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    font-size: 15px;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
-
-  /* ---------- hero ---------- */
-  .hero {
-    padding: 88px 0 72px;
-    border-bottom: 1px solid var(--border);
-    background:
-      radial-gradient(900px 340px at 15% -10%, var(--accent-soft), transparent 70%),
-      var(--bg);
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 20px;
-  }
-  h1 {
-    margin: 0 0 16px;
-    font-size: clamp(2.1rem, 6vw, 3.4rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-  }
-  .lede {
-    margin: 0 0 32px;
-    max-width: 56ch;
-    font-size: clamp(1.02rem, 2.4vw, 1.18rem);
-    color: var(--muted);
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 550;
-    border: 1px solid var(--border);
-    transition: transform .15s ease, border-color .15s ease, background .15s ease;
-  }
-  .btn:hover { text-decoration: none; transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { background: var(--surface); color: var(--text); }
-  .btn-ghost:hover { border-color: var(--accent); }
-
-  /* ---------- sections ---------- */
-  section { padding: 64px 0; }
-  section + section { border-top: 1px solid var(--border); }
-  h2 {
-    margin: 0 0 8px;
-    font-size: 1.45rem;
-    letter-spacing: -0.02em;
-  }
-  .section-note { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
-
-  .prose p { max-width: 62ch; color: var(--muted); }
-  .prose strong { color: var(--text); font-weight: 600; }
-
-  /* ---------- project cards ---------- */
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    transition: transform .18s ease, border-color .18s ease;
-  }
-  a.card:hover {
-    text-decoration: none;
-    transform: translateY(-3px);
-    border-color: var(--accent);
-  }
-  .card h3 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-  .card p {
-    margin: 0 0 18px;
-    font-size: 15px;
-    color: var(--muted);
-    flex: 1;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    font-size: 12px;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
-    border-radius: 999px;
-    padding: 2px 10px;
-  }
-  .card.is-soon { opacity: .68; }
-
-  /* ---------- contact ---------- */
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .link-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    font-size: 15px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 10px;
-    color: var(--text);
-  }
-  .link-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  footer {
-    border-top: 1px solid var(--border);
-    margin-top: 0;
-    padding: 28px 16px 40px;
-    color: var(--muted);
-    font-size: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: space-between;
-  }
-
-  @media (max-width: 560px) {
-    .hero { padding: 60px 0 52px; }
-    section { padding: 48px 0; }
-    .nav-links { gap: 14px; font-size: 14px; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -269,6 +19,8 @@
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.html">Resume</a>
       <a href="#contact">Contact</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">&#9686;</button>
     </nav>
@@ -279,14 +31,15 @@
 
   <div class="hero">
     <div class="wrap">
-      <span class="eyebrow">Building things on the web</span>
-      <h1>Hey &mdash; I'm emzbigop.</h1>
+      <span class="eyebrow">CS student &middot; Samford University</span>
+      <h1>Hey &mdash; I'm Alex Overton.</h1>
       <p class="lede">
-        I build small, fast web tools and take ideas apart to see how they work.
-        Everything here is a work in progress, which is rather the point.
+        I'm a Computer Science student focused on Computer Engineering. I build front-end
+        apps and websites, work in IT, and have built and repaired 20+ computers.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="resume.html">Resume</a>
         <a class="btn btn-ghost" href="https://github.com/emzbigop" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -297,12 +50,13 @@
       <h2>About</h2>
       <p class="section-note">The short version.</p>
       <p>
-        I'm a developer who likes <strong>shipping small things often</strong> &mdash; single-page tools,
-        experiments, and the occasional weekend rabbit hole. Most of what I make runs entirely in the
-        browser: no build step, no backend, just HTML, CSS and a bit of JavaScript.
+        I'm studying for a <strong>B.S. in Computer Science</strong> at Samford University, with a
+        concentration in Computer Engineering and a minor in Physics. I'm based in Helena, Alabama.
       </p>
       <p>
-        This site is the index for that work. Have a poke around the projects below.
+        Most of my coding is <strong>front-end work</strong>: user interfaces, websites and small tools
+        that run in the browser. I've worked on a student team in Agile sprints, and I like
+        turning client feedback into changes people can actually use.
       </p>
     </div>
   </section>
@@ -312,6 +66,31 @@
       <h2>Projects</h2>
       <p class="section-note">Things I've built, or am building right now.</p>
       <div class="cards">
+
+        <div class="card">
+          <h3>Inventory Management App</h3>
+          <p>
+            Built the user interface for Alabama Baptist Disaster Relief on a student development
+            team, working in Agile sprints with a GitHub Projects backlog.
+          </p>
+          <div class="tags">
+            <span class="tag">Front-end</span>
+            <span class="tag">Agile</span>
+            <span class="tag">Fall 2026</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Law Firm Website</h3>
+          <p>
+            Designing and building a WordPress site for the Law Office of Gilchrist Davis to
+            replace its GoDaddy-hosted website.
+          </p>
+          <div class="tags">
+            <span class="tag">WordPress</span>
+            <span class="tag">Fall 2026</span>
+          </div>
+        </div>
 
         <a class="card" href="Projects/semapp.html">
           <h3>SemApp &rarr;</h3>
@@ -323,14 +102,31 @@
           </div>
         </a>
 
-        <div class="card is-soon">
-          <h3>Next project</h3>
-          <p>In progress. Check back soon &mdash; or follow along on GitHub.</p>
-          <div class="tags">
-            <span class="tag">Coming soon</span>
-          </div>
-        </div>
+      </div>
+    </div>
+  </section>
 
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="section-note">What I build with.</p>
+      <div class="skills">
+        <div class="skill">
+          <h3>Front-end</h3>
+          <p>JavaScript, HTML &amp; CSS, Next.js, WordPress, UI design.</p>
+        </div>
+        <div class="skill">
+          <h3>Languages</h3>
+          <p>Python, Java, C.</p>
+        </div>
+        <div class="skill">
+          <h3>Workflow</h3>
+          <p>Git &amp; GitHub, GitHub Projects, Agile/Scrum.</p>
+        </div>
+        <div class="skill">
+          <h3>IT &amp; hardware</h3>
+          <p>ServiceNow, KACE, SCCM, PowerApps, custom PC builds and troubleshooting.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -341,8 +137,9 @@
       <p class="section-note">The best places to find me.</p>
       <div class="links">
         <a class="link-pill" href="https://github.com/emzbigop" target="_blank" rel="noopener">GitHub</a>
-        <!-- Swap in whichever address you want public before publishing. -->
-        <a class="link-pill" href="mailto:you@example.com">Email</a>
+        <!-- Add Email / LinkedIn here later, e.g.
+        <a class="link-pill" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a> -->
+        <a class="link-pill" href="resume.html">Resume</a>
       </div>
     </div>
   </section>
@@ -350,35 +147,11 @@
 </main>
 
 <footer>
-  <span>&copy; <span id="year">2026</span> emzbigop</span>
+  <span>&copy; <span id="year">2026</span> Alex Overton</span>
   <span>Built with plain HTML &amp; CSS.</span>
 </footer>
 
-<script>
-  // Current year in the footer.
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Theme toggle - remembers the choice, otherwise follows the OS setting.
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-
-    try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-    } catch (e) {}
-
-    btn.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme');
-      if (!current) {
-        current = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  })();
-</script>
+<script src="js/main.js"></script>
 
 </body>
 </html>
