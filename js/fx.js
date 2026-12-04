@@ -1,14 +1,7 @@
 // Cinematic background + interactive effects. No dependencies.
 (function () {
-  var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  function isLight() {
-    var t = root.getAttribute('data-theme');
-    if (t) return t === 'light';
-    return window.matchMedia('(prefers-color-scheme: light)').matches;
-  }
 
   function layer(cls, tag) {
     var el = document.createElement(tag || 'div');
@@ -54,8 +47,6 @@
   var nextStreak = 3000;
 
   var pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: false, nx: 0.5, ny: 0.5, snx: 0.5, sny: 0.5 };
-  var lightT = isLight() ? 1 : 0;
-  var lightTarget = lightT;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -68,11 +59,8 @@
     if (reduce) draw(0);
   }
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
   function draw(t) {
     var sy = window.scrollY || 0;
-    lightT += (lightTarget - lightT) * (reduce ? 1 : 0.06);
     pointer.snx += (pointer.nx - pointer.snx) * 0.04;
     pointer.sny += (pointer.ny - pointer.sny) * 0.04;
     pointer.sx += (pointer.x - pointer.sx) * 0.18;
@@ -81,7 +69,7 @@
     // ---- aurora, drawn small and scaled up for a soft, cheap blur ----
     octx.setTransform(off.width / W, 0, 0, off.height / H, 0, 0);
     octx.clearRect(0, 0, W, H);
-    var blobAlpha = lerp(0.34, 0.17, lightT);
+    var blobAlpha = 0.34;
     var scrollShift = Math.min(sy / Math.max(H, 1), 3) * H * 0.08;
     for (var b = 0; b < BLOBS.length; b++) {
       var o = BLOBS[b];
@@ -105,8 +93,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // ---- stars ----
-    var sr = Math.round(lerp(225, 40, lightT)), sg = Math.round(lerp(232, 60, lightT)), sb = Math.round(lerp(255, 120, lightT));
-    var starAlpha = lerp(1, 0.45, lightT);
+    var sr = 225, sg = 232, sb = 255;
+    var starAlpha = 1;
     var n = Math.min(MAX_STARS, Math.round((W * H) / 8000));
     var REPEL = 130, LINK = 150;
     var px = pointer.sx, py = pointer.sy;
@@ -146,8 +134,8 @@
       }
     }
 
-    // ---- shooting stars (dark mode only) ----
-    if (!reduce && t > nextStreak && lightT < 0.5) {
+    // ---- shooting stars ----
+    if (!reduce && t > nextStreak) {
       var ang = 0.35 + Math.random() * 0.3;
       var sp = 0.9 + Math.random() * 0.6;
       streaks.push({ x: Math.random() * W * 0.8, y: Math.random() * H * 0.4, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, born: t, life: 900 });
@@ -159,7 +147,7 @@
       if (age > sk.life) { streaks.splice(k, 1); continue; }
       var hx = sk.x + sk.vx * age, hy = sk.y + sk.vy * age;
       var tl = 140;
-      var fade = Math.sin((age / sk.life) * Math.PI) * (1 - lightT);
+      var fade = Math.sin((age / sk.life) * Math.PI);
       var lg = ctx.createLinearGradient(hx, hy, hx - sk.vx * tl, hy - sk.vy * tl);
       lg.addColorStop(0, 'rgba(255,255,255,' + 0.9 * fade + ')');
       lg.addColorStop(1, 'rgba(160,190,255,0)');
@@ -193,14 +181,6 @@
     pointer.active = false;
     if (glow) glow.classList.remove('on');
   });
-
-  // React to the theme toggle and OS theme changes.
-  function themeChanged() {
-    lightTarget = isLight() ? 1 : 0;
-    if (reduce) draw(0);
-  }
-  new MutationObserver(themeChanged).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', themeChanged);
 
   /* ================= scroll: header, progress, hero parallax ================= */
   var header = document.querySelector('header');
@@ -286,7 +266,7 @@
   });
 
   /* ================= magnetic buttons ================= */
-  document.querySelectorAll('.btn, .theme-toggle, .link-pill').forEach(function (el) {
+  document.querySelectorAll('.btn, .link-pill').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
       var dx = e.clientX - (r.left + r.width / 2);

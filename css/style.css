@@ -11,30 +11,6 @@
   --maxw: 880px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #fbfbfd;
-    --bg-soft: #f2f4f8;
-    --surface: #ffffff;
-    --border: #e2e6ee;
-    --text: #14181f;
-    --muted: #5c6678;
-    --accent: #2563eb;
-    --accent-soft: rgba(37, 99, 235, 0.09);
-  }
-}
-
-:root[data-theme="light"] {
-  --bg: #fbfbfd;
-  --bg-soft: #f2f4f8;
-  --surface: #ffffff;
-  --border: #e2e6ee;
-  --text: #14181f;
-  --muted: #5c6678;
-  --accent: #2563eb;
-  --accent-soft: rgba(37, 99, 235, 0.09);
-}
-
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -43,7 +19,7 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-html { background: var(--bg); transition: background-color .6s ease; }
+html { background: var(--bg); color-scheme: dark; }
 
 body {
   margin: 0;
@@ -97,19 +73,6 @@ header {
 }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  font-size: 15px;
-  cursor: pointer;
-  line-height: 1;
-}
-.theme-toggle:hover { color: var(--text); border-color: var(--accent); }
 
 /* ---------- hero ---------- */
 .hero {
@@ -305,7 +268,7 @@ footer {
   .skill-list div { grid-template-columns: 1fr; gap: 0; }
 }
 @media print {
-  header, footer, .theme-toggle, .resume-head .btn { display: none; }
+  header, footer, .resume-head .btn { display: none; }
 }
 
 .nav-links a[aria-current="page"] { color: var(--text); }
@@ -319,10 +282,6 @@ footer {
    Cinematic background + motion (driven by js/fx.js)
    ===================================================================== */
 :root { --glow: rgba(110, 168, 254, 0.16); --surface-glass: var(--surface); }
-:root[data-theme="light"] { --glow: rgba(37, 99, 235, 0.10); }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { --glow: rgba(37, 99, 235, 0.10); }
-}
 @supports (background: color-mix(in srgb, red 50%, transparent)) {
   :root { --surface-glass: color-mix(in srgb, var(--surface) 58%, transparent); }
 }
@@ -416,7 +375,7 @@ header.scrolled .nav { height: 52px; }
 }
 
 /* magnetic buttons */
-.btn, .theme-toggle, .link-pill {
+.btn, .link-pill {
   transform: translate(var(--tx, 0px), var(--ty, 0px));
   transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .2s ease, background .2s ease, color .2s ease, box-shadow .3s ease;
 }
