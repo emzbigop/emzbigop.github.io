@@ -33,7 +33,7 @@
         <h1>Alex Overton</h1>
         <p class="meta">Helena, Alabama &middot; Samford University</p>
       </div>
-      <button class="btn btn-ghost" type="button" onclick="window.print()">Print / save as PDF</button>
+      <a class="btn btn-ghost" href="assets/Alex_Overton_Resume.pdf" target="_blank" rel="noopener">Print / save as PDF</a>
     </div>
     <p class="resume-summary">
       Computer Science student with a Computer Engineering concentration and hands-on experience in
@@ -146,6 +146,15 @@
 
 <script src="js/main.js"></script>
 <script src="js/fx.js"></script>
+<script>
+  // Ctrl/Cmd+P opens the formatted PDF résumé instead of printing this page.
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+      e.preventDefault();
+      window.open('assets/Alex_Overton_Resume.pdf', '_blank', 'noopener');
+    }
+  });
+</script>
 
 </body>
 </html>
