@@ -1,2 +1,2 @@
 # emzbigop.github.io
-Personal landing page for my projects
+Personal landing page
